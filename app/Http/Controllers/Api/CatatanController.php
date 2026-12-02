@@ -9,7 +9,6 @@ use Illuminate\Http\Request;
 class CatatanController extends Controller
 {
     private array $rules = [
-        'user_id'  => 'required|uuid',
         'judul'    => 'required|string|max:255',
         'isi'      => 'required|string',
         'tanggal'  => 'required|date_format:Y-m-d',
