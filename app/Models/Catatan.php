@@ -8,9 +8,13 @@ class Catatan extends Model
 {
     protected $table = 'catatan';
 
-    protected $fillable = ['judul', 'isi', 'tanggal', 'kategori'];
+    public $timestamps = true;
 
-    protected $casts = [
-        'tanggal' => 'date:Y-m-d',
+    protected $fillable = [
+        'user_id',
+        'judul',
+        'isi',
+        'tanggal',
+        'kategori'
     ];
 }

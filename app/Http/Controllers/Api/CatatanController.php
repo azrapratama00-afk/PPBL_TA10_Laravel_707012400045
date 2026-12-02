@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 class CatatanController extends Controller
 {
     private array $rules = [
+        'user_id'  => 'required|uuid',
         'judul'    => 'required|string|max:255',
         'isi'      => 'required|string',
         'tanggal'  => 'required|date_format:Y-m-d',
@@ -18,7 +19,9 @@ class CatatanController extends Controller
     // GET /api/catatan
     public function index()
     {
-        $data = Catatan::orderBy('tanggal', 'desc')->orderBy('id', 'desc')->get();
+        $data = Catatan::orderBy('tanggal', 'desc')
+            ->orderBy('id', 'desc')
+            ->get();
 
         return response()->json([
             'success' => true,
@@ -71,6 +74,6 @@ class CatatanController extends Controller
     {
         Catatan::findOrFail($id)->delete();
 
-        return response()->noContent(); // 204
+        return response()->noContent();
     }
 }
