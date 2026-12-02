@@ -11,7 +11,6 @@ class Catatan extends Model
     public $timestamps = true;
 
     protected $fillable = [
-        'user_id',
         'judul',
         'isi',
         'tanggal',
